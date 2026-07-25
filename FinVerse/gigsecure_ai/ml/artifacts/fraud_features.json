@@ -1,0 +1,1 @@
+["amount", "hour_of_day", "day_of_week", "is_weekend", "is_night_transaction", "time_since_last_txn_min", "new_device_flag", "ip_location_mismatch", "failed_attempts_last_24h", "transaction_velocity", "amount_deviation_score"]

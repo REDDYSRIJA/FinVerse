@@ -1,0 +1,104 @@
+{
+  "version": "1.0.0",
+  "widgets": [
+    {
+      "uri": "/financial-overview",
+      "name": "Financial Overview",
+      "description": "Displays bank connections, aggregated transactions, and cashflow summary.",
+      "examples": [
+        {
+          "name": "Cashflow Overview",
+          "description": "Financial overview showing inflow, outflow, and net balance",
+          "data": {
+            "inflow": 45000,
+            "outflow": 12000,
+            "net": 33000
+          }
+        }
+      ],
+      "tags": ["finance", "cashflow", "account-aggregator"]
+    },
+    {
+      "uri": "/underwriting-score",
+      "name": "Underwriting Score",
+      "description": "Displays income velocity, stability, repayment capability, and credit recommendation.",
+      "examples": [
+        {
+          "name": "Credit Score Card",
+          "description": "Adaptive underwriting risk breakdown and credit limit recommendation",
+          "data": {
+            "Income Velocity": 85,
+            "Income Stability": 0.92,
+            "Fuel Expense Ratio": 0.25,
+            "Cash Flow Trend": "Positive (+18%)",
+            "Repayment Capability Score": 780,
+            "Recommended Loan": 50000,
+            "Risk Category": "Low Risk"
+          }
+        }
+      ],
+      "tags": ["underwriting", "credit", "scoring"]
+    },
+    {
+      "uri": "/fraud-dashboard",
+      "name": "Fraud Detection Dashboard",
+      "description": "Displays transaction hash, invoice authenticity, GST verification, and fraud score.",
+      "examples": [
+        {
+          "name": "Fraud Assessment",
+          "description": "Invoice and logistics validation with fraud risk score",
+          "data": {
+            "Transaction Hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Duplicate Financing": "None Detected",
+            "GST Verification": "Passed (Valid GSTIN)",
+            "Logistics Match": "Matched (E-waybill & Delivery Validated)",
+            "Invoice Authenticity": "100% Authentic",
+            "Fraud Risk Score": 12
+          }
+        }
+      ],
+      "tags": ["fraud", "gst", "logistics", "invoice"]
+    },
+    {
+      "uri": "/repayment-dashboard",
+      "name": "Smart Repayment Dashboard",
+      "description": "Displays daily payment plan, remaining balance, pause state, and cashflow status.",
+      "examples": [
+        {
+          "name": "Repayment Status",
+          "description": "Adaptive daily micro-repayment status and schedule",
+          "data": {
+            "Today's Payment": 250,
+            "Remaining Balance": 8750,
+            "Paused?": "No",
+            "Reason": "N/A",
+            "Next Debit": "2026-07-27",
+            "Cashflow Status": "Healthy"
+          }
+        }
+      ],
+      "tags": ["repayment", "loans", "cashflow"]
+    },
+    {
+      "uri": "/succession-dashboard",
+      "name": "AI Succession Dashboard",
+      "description": "Displays registered nominee, discovered assets (insurance, PF, deposits), and claim status.",
+      "examples": [
+        {
+          "name": "Succession Claim State",
+          "description": "Discovered financial assets and nominee claim readiness",
+          "data": {
+            "Nominee": "Priya Sharma (Spouse)",
+            "Assets Found": 3,
+            "Insurance": "₹5,00,000 (Term Life)",
+            "Provident Fund": "₹1,20,000 (EPFO)",
+            "Deposits": "₹45,000 (HDFC Savings)",
+            "Claim Status": "Ready for One-Click Claim"
+          }
+        }
+      ],
+      "tags": ["succession", "nominee", "insurance", "assets"]
+    }
+  ],
+  "generatedAt": "2026-07-26T00:00:00.000Z"
+}
