@@ -14,6 +14,8 @@ import { AccountAggregatorSimService } from '../../services/account-aggregator-s
 import { DataPipelineController } from './data-pipeline.controller.js';
 
 @Module({
+  name: 'data-pipeline',
+  description: 'Orchestrates the complete ETL pipeline, feature engineering, and ML model predictions.',
   providers: [
     DataLoaderService,
     RelationshipInferenceService,

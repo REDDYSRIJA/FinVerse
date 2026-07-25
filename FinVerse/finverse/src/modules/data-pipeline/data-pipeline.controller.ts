@@ -3,8 +3,8 @@
  * Exposes tools for querying the unified dataset, feature vectors, and ML predictions.
  */
 
-import { Injectable, Tool, ExecutionContext } from '@nitrostack/core';
-import { z } from '@nitrostack/core';
+import { Injectable, ToolDecorator as Tool, ExecutionContext } from '@nitrostack/core';
+import { z } from 'zod';
 import { DataLoaderService } from '../../services/data-loader.js';
 import { ETLTransformerService } from '../../services/etl-transformer.js';
 import { FeatureEngineService } from '../../services/feature-engine.js';
@@ -32,7 +32,8 @@ export class DataPipelineController {
   @Tool({
     name: 'get_data_pipeline_summary',
     description: 'Get summary statistics of the data pipeline: datasets loaded, ETL metrics, model performance',
-    input: z.object({}),
+    inputSchema: z.object({}),
+    examples: { request: {}, response: { status: 'Pipeline initialized' } }
   })
   async getDataPipelineSummary(ctx: ExecutionContext) {
     const etlSummary = this.etlTransformer.getSummary();
@@ -48,11 +49,12 @@ export class DataPipelineController {
   @Tool({
     name: 'get_user_credit_score',
     description: 'Get credit score, loan eligibility, and risk assessment for a user',
-    input: z.object({
+    inputSchema: z.object({
       user_id: z.string().describe('The user ID to query'),
     }),
+    examples: { request: { user_id: 'USR00042' }, response: { credit_score: 750 } }
   })
-  async getUserCreditScore(ctx: ExecutionContext, input: { user_id: string }) {
+  async getUserCreditScore(input: { user_id: string }, ctx: ExecutionContext) {
     const prediction = this.mlModels.getCreditPrediction(input.user_id);
 
     if (!prediction) {
@@ -76,11 +78,12 @@ export class DataPipelineController {
   @Tool({
     name: 'get_user_fraud_risk',
     description: 'Get fraud probability and risk assessment for a user',
-    input: z.object({
+    inputSchema: z.object({
       user_id: z.string().describe('The user ID to query'),
     }),
+    examples: { request: { user_id: 'USR00042' }, response: { risk_category: 'Low Risk' } }
   })
-  async getUserFraudRisk(ctx: ExecutionContext, input: { user_id: string }) {
+  async getUserFraudRisk(input: { user_id: string }, ctx: ExecutionContext) {
     const prediction = this.mlModels.getFraudPrediction(input.user_id);
 
     if (!prediction) {
@@ -101,11 +104,12 @@ export class DataPipelineController {
   @Tool({
     name: 'initiate_consent_request',
     description: 'Initiate a consent request for a user to access their financial data',
-    input: z.object({
+    inputSchema: z.object({
       user_id: z.string().describe('The user ID requesting consent'),
     }),
+    examples: { request: { user_id: 'USR00042' }, response: { consent_status: 'CONSENT_REQUESTED' } }
   })
-  async initiateConsentRequest(ctx: ExecutionContext, input: { user_id: string }) {
+  async initiateConsentRequest(input: { user_id: string }, ctx: ExecutionContext) {
     const consentReq = this.accountAggregator.initiateConsentRequest(input.user_id);
 
     return {
@@ -119,12 +123,13 @@ export class DataPipelineController {
   @Tool({
     name: 'verify_otp_and_grant_consent',
     description: 'Verify OTP and grant consent for data access',
-    input: z.object({
+    inputSchema: z.object({
       user_id: z.string().describe('The user ID'),
       otp: z.string().describe('The 6-digit OTP sent to user'),
     }),
+    examples: { request: { user_id: 'USR00042', otp: '123456' }, response: { success: true } }
   })
-  async verifyOTPAndGrantConsent(ctx: ExecutionContext, input: { user_id: string; otp: string }) {
+  async verifyOTPAndGrantConsent(input: { user_id: string; otp: string }, ctx: ExecutionContext) {
     const verified = this.accountAggregator.verifyOTP(input.user_id, input.otp);
 
     if (!verified) {
@@ -156,11 +161,12 @@ export class DataPipelineController {
   @Tool({
     name: 'get_account_aggregator_data',
     description: 'Retrieve user financial records, feature vector, and AI predictions (requires active consent)',
-    input: z.object({
+    inputSchema: z.object({
       user_id: z.string().describe('The user ID'),
     }),
+    examples: { request: { user_id: 'USR00042' }, response: { user_id: 'USR00042' } }
   })
-  async getAccountAggregatorData(ctx: ExecutionContext, input: { user_id: string }) {
+  async getAccountAggregatorData(input: { user_id: string }, ctx: ExecutionContext) {
     const data = this.accountAggregator.getAccountData(input.user_id);
 
     if (!data) {
@@ -203,11 +209,12 @@ export class DataPipelineController {
   @Tool({
     name: 'get_user_feature_vector',
     description: 'Get the computed feature vector for a user',
-    input: z.object({
+    inputSchema: z.object({
       user_id: z.string().describe('The user ID'),
     }),
+    examples: { request: { user_id: 'USR00042' }, response: { user_id: 'USR00042' } }
   })
-  async getUserFeatureVector(ctx: ExecutionContext, input: { user_id: string }) {
+  async getUserFeatureVector(input: { user_id: string }, ctx: ExecutionContext) {
     const vector = this.featureEngine.getFeatureVector(input.user_id);
 
     if (!vector) {
